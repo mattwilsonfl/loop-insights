@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review insights</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <h1>Review insights</h1>
+  <p class="lead">Who carries code review, and how long pull requests wait for it.</p>
+
+  <form id="query">
+    <label>Repository <input name="repo" value="fastapi/fastapi" required pattern="[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}"></label>
+    <label>From <input type="date" name="since"></label>
+    <label>To <input type="date" name="until"></label>
+    <label class="check"><input type="checkbox" name="include_bots"> Include bots</label>
+    <button type="submit">Analyse</button>
+  </form>
+
+  <p id="status" role="status"></p>
+
+  <section id="results" hidden>
+    <div id="tiles" class="tiles"></div>
+
+    <h2>Reviewers</h2>
+    <table>
+      <thead><tr><th>Reviewer</th><th class="num">Reviews</th><th class="num">Share</th><th class="num">Approvals</th><th class="num">Changes req.</th><th class="num">PRs</th><th class="num">First to respond</th></tr></thead>
+      <tbody id="reviewers"></tbody>
+    </table>
+
+    <h2>By week</h2>
+    <table>
+      <thead><tr><th>Week of</th><th class="num">PRs opened</th><th class="num">Reviews</th><th class="num">Median hours to first review</th></tr></thead>
+      <tbody id="weekly"></tbody>
+    </table>
+    <p id="quality" class="muted"></p>
+
+    <h2>What stands out</h2>
+    <button id="explain" type="button">Explain with AI</button>
+    <div id="narrative"></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
