@@ -83,13 +83,27 @@ function render(data) {
   $("results").hidden = false;
 }
 
+const IMPORTANCE = {
+  high: { icon: "🔴", label: "High" },
+  medium: { icon: "🟠", label: "Medium" },
+  low: { icon: "🟡", label: "Low" },
+};
+
 function renderNarrative(data) {
   const box = $("narrative");
-  box.replaceChildren(el("p", data.narrative));
+  box.replaceChildren();
+  const legend = el("p", "🔴 High   🟠 Medium   🟡 Low importance · click a finding for detail", "muted");
+  box.appendChild(legend);
   for (const f of data.findings) {
-    const card = el("div", null, f.supported ? "finding" : "finding unsupported");
+    const card = el("details", null, f.supported ? "finding" : "finding unsupported");
+    const level = IMPORTANCE[f.importance] || IMPORTANCE.medium;
+    const summary = el("summary", null);
+    const icon = el("span", level.icon, "icon");
+    icon.title = `${level.label} importance`;
+    icon.setAttribute("aria-label", `${level.label} importance`);
+    summary.append(icon, el("span", f.title, "title"));
     card.append(
-      el("h3", f.title),
+      summary,
       el("p", f.observation),
       el("p", `Hypothesis: ${f.hypothesis.replace(/^\s*hypothesis:\s*/i, "")}`),
       el("div", `Confidence ${Math.round(f.confidence * 100)}% (model said ${Math.round(f.model_confidence * 100)}%)`, "confidence"),
