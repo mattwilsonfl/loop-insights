@@ -13,11 +13,11 @@ function el(tag, text, className) {
 }
 
 function fmt(value, suffix = "") {
-  return value === null || value === undefined ? "â€”" : `${value}${suffix}`;
+  return value === null || value === undefined ? "—" : `${value}${suffix}`;
 }
 
 function pct(value) {
-  return value === null || value === undefined ? "â€”" : `${Math.round(value * 100)}%`;
+  return value === null || value === undefined ? "—" : `${Math.round(value * 100)}%`;
 }
 
 function setStatus(text, isError = false) {
@@ -78,7 +78,7 @@ function render(data) {
   if (q.bot_prs_excluded) notes.push(`${q.bot_prs_excluded} bot-authored PRs excluded`);
   if (q.bot_reviews_excluded) notes.push(`${q.bot_reviews_excluded} bot reviews excluded`);
   if (q.prs_with_truncated_reviews) notes.push(`${q.prs_with_truncated_reviews} PRs had over 100 reviews (first 100 counted)`);
-  $("quality").textContent = [...notes, ...q.warnings].join(" Â· ");
+  $("quality").textContent = [...notes, ...q.warnings].join(" · ");
   $("narrative").replaceChildren();
   $("results").hidden = false;
 }
@@ -96,21 +96,21 @@ function renderNarrative(data) {
     );
     const list = el("ul", null, "evidence");
     for (const e of f.evidence) {
-      const item = el("li", `${e.verified ? "âœ“" : "âœ—"} ${e.path} = ${e.claimed} â€” ${e.note}`, e.verified ? "ok" : "bad");
+      const item = el("li", `${e.verified ? "✓" : "✗"} ${e.path} = ${e.claimed} — ${e.note}`, e.verified ? "ok" : "bad");
       list.appendChild(item);
     }
     card.appendChild(list);
     box.appendChild(card);
   }
   const v = data.verification;
-  box.appendChild(el("p", `${v.evidence_verified} of ${v.evidence_items} evidence numbers matched the data Â· ${data.model}${data.cached ? " Â· cached" : ""}`, "muted"));
+  box.appendChild(el("p", `${v.evidence_verified} of ${v.evidence_items} evidence numbers matched the data · ${data.model}${data.cached ? " · cached" : ""}`, "muted"));
 }
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = form.querySelector("button");
   button.disabled = true;
-  setStatus("Fetching from GitHubâ€¦");
+  setStatus("Fetching from GitHub…");
   try {
     current = buildQuery();
     render(await getJson(`${current.path}?${current.params}`));
@@ -126,7 +126,7 @@ $("explain").addEventListener("click", async () => {
   if (!current) return;
   const button = $("explain");
   button.disabled = true;
-  setStatus("Asking the modelâ€¦");
+  setStatus("Asking the model…");
   try {
     renderNarrative(await getJson(`${current.path}/narrative?${current.params}`));
     setStatus("");
