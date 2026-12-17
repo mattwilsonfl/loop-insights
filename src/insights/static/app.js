@@ -94,7 +94,11 @@ function renderNarrative(data) {
   box.replaceChildren();
   const legend = el("p", "🔴 High   🟠 Medium   🟡 Low importance · click a finding for detail", "muted");
   box.appendChild(legend);
-  for (const f of data.findings) {
+  const rank = { high: 0, medium: 1, low: 2 };
+  const sorted = [...data.findings].sort(
+    (a, b) => (rank[a.importance] ?? 1) - (rank[b.importance] ?? 1)
+  );
+  for (const f of sorted) {
     const card = el("details", null, f.supported ? "finding" : "finding unsupported");
     const level = IMPORTANCE[f.importance] || IMPORTANCE.medium;
     const summary = el("summary", null);
